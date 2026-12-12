@@ -2,13 +2,9 @@
 
 Bir otoparka giren ve çıkan araçları sayan, boş yer sayısını 7 segment ekranda gösteren ve otopark dolduğunda giriş bariyerini açmayan bir sistem. Kod tamamen **8051 Assembly** ile **Keil µVision (A51)** kullanılarak yazıldı, devre **Proteus 8** ile simüle edildi.
 
-## Proteus devresi
-
-![Proteus devresi](img/proteus_devre.png)
-
 ## Devre şeması
 
-![Devre şeması](img/devre_semasi.png)
+![Devre şeması](Slotix/img/otopark_devre.png)
 
 ## Senaryo
 
@@ -92,9 +88,3 @@ Gerçek devrede ayrıca: 12 MHz kristal + 2 × 33 pF, reset devresi (10 µF + 10
    - S1'e 9 kez basıp otoparkı doldurun: ekran **0**, kırmızı LED yanar, S1 artık bariyeri açmaz.
    - **S2**'ye basın: ekran 1 olur, yeşil LED yeniden yanar.
 
-## Notlar
-
-- Kapasite tek haneli ekran nedeniyle en fazla 9'dur. Koddaki `KAPASITE EQU 9` satırıyla 1–9 arasında değiştirilebilir.
-- Aynı anda tek araç işlenir: bariyer açıkken gelen ikinci giriş isteği, bariyer kapandıktan sonra sırayla işlenir.
-- Kod, bir 8051 emülatöründe senaryolarla test edildi: giriş, bariyer açıkken çıkış, otoparkın dolması, doluyken giriş denemesi, aynı anda giriş ve çıkış (çıkış önce sayılır) ve boşken çıkış.
-- Kod boyutu 246 byte'tır; Keil'in ücretsiz sürümünün 2 KB sınırının çok altındadır.
